@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employees List</title>
+</head>
+<body>
+    <h2>Employee List</h2>
+
+    <table border="1">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Department</th>
+                <th>Salary</th>
+            </tr>
+        </thead>
+        <tbody id="employeeTable">
+        </tbody>
+    </table>
+
+<script>
+fetch("http://127.0.0.1:8000/api/employees/")
+.then(response => response.json())
+.then(data => {
+    let table = document.getElementById("employeeTable");
+    data.forEach(emp => {
+        let row = `
+            <tr>
+                <td>${emp.id}</td>
+                <td>${emp.name}</td>
+                <td>${emp.email}</td>
+                <td>${emp.department}</td>
+                <td>${emp.salary}</td>
+            </tr>
+        `;
+        table.innerHTML += row;
+    });
+});
+</script>
+
+</body>
+</html>
